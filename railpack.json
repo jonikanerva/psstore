@@ -4,7 +4,7 @@
   "exclude": ["mise.toml"],
   "packages": {
     "node": "26.13.1",
-    "pnpm": "12.21.0"
+    "pnpm": "12.23.0"
   },
   "steps": {
     "install": {
