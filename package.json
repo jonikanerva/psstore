@@ -18,15 +18,15 @@
   "engines": {
     "node": "^26.13.1"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.23.0",
   "devDependencies": {
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react-swc": "catalog:",
     "concurrently": "^10.0.7",
-    "oxlint": "1.93.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "prettier": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
