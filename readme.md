@@ -65,14 +65,22 @@ the files that mirror them.
 
 ## Quality Gates
 
-There is no remote CI for this repository. Every contributor MUST run the full local gate
-before committing and before opening a PR:
+There is no remote CI for this repository. `DOCTRINE.md` P6 and P9 state who runs which
+check. While you work, run the fast check and the tests of the parts that you change:
+
+```bash
+mise run light
+```
+
+The fast check runs the format check, lint, the API contract check, the Rust tests, and
+Vitest. It needs no network and no browser. The full local gate runs once for each version
+to be merged:
 
 ```bash
 mise run verify
 ```
 
-This runs the format check (rustfmt and Prettier), lint (Clippy, Oxlint, and the TypeScript
+The full gate runs the format check (rustfmt and Prettier), lint (Clippy, Oxlint, and the TypeScript
 type check), the API contract check, the secret scan (Gitleaks), the dependency scans
 (`pnpm audit`, `cargo deny`, `cargo shear`), the build, the tests (nextest, the doc tests,
 Vitest, and the Playwright and axe browser journeys of `mise run test:e2e`), and the Sony

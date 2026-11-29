@@ -212,7 +212,9 @@ Mise tasks in `mise.toml` are the single source of truth. Commits, agent workflo
 - **build:** `contract:export`, `contract:generate`, the web build, the bot build, and `cargo build --release --locked -p psstore-server`.
 - **test:** `cargo nextest run --workspace --locked` (it also runs the `api_parity` example tests), `cargo test --doc --workspace --locked`, Vitest in every TypeScript package (one package at a time; the web suite uses half of the cores), and the browser journeys (`test:e2e`: the web build, the release build of the `e2e_server` example, and Playwright). The `e2e` package has no `test` script, so the Vitest step does not run Playwright.
 - **verify:** `format-check` → `lint` → `contract:check` → `scan:secrets` → `scan:deps` → `build` → `test` → `sony:validate` → `sony:diff --ci`. It stops at the first failed step and changes no tracked file.
-- **Other tasks:** `setup`, `dev` (the server with the text log format and Vite), `start` (the release binary from the repository root), `test-live` and `test:e2e-live` (§14), `test:e2e` (also runnable alone), `contract:export`, `contract:generate`, `contract:check`, and the Sony tool tasks `sony:capture|normalize|validate|diff|refresh|probe-purchased|probe-wishlist`.
+- **Other tasks:** `setup`, `dev` (the server with the text log format and Vite), `start` (the release binary from the repository root), `test-live` and `test:e2e-live` (§14), `test:e2e` (also runnable alone), `light` (the fast check below), `contract:export`, `contract:generate`, `contract:check`, and the Sony tool tasks `sony:capture|normalize|validate|diff|refresh|probe-purchased|probe-wishlist`.
+
+- **Fast check:** `mise run light` runs `format-check`, `lint`, `contract:check`, nextest, the doc tests, and Vitest in every TypeScript package. It needs no network and no browser. It omits the two scans, the release build, the browser journeys, and the Sony tool steps, so it does not replace `$VERIFY_CMD`.
 
 **Narrow test selectors** (for the mutation check): `cargo nextest run -p <crate> <test name filter>`; `pnpm --filter <package> test <test file>`.
 

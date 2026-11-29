@@ -115,6 +115,20 @@ run = [
   "pnpm --filter @psstore/e2e run e2e",
 ]
 
+[tasks.light]
+description = "The fast check for development: the static checks and the tests that need no network and no browser (STACK.md → 3)"
+run = [
+  { task = "format-check" },
+  { task = "lint" },
+  { task = "contract:check" },
+  # The first three steps of `test`. The browser journeys (`test:e2e`), the
+  # scans, the release build, and the Sony tool steps stay in `verify` only.
+  # nextest skips the ignored live tests.
+  "cargo nextest run --workspace --locked",
+  "cargo test --doc --workspace --locked",
+  "pnpm --recursive --if-present --workspace-concurrency=1 run test",
+]
+
 [tasks.verify]
 description = "The full verification (VERIFY_CMD); stops at the first failed step"
 run = [
