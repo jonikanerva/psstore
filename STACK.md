@@ -385,7 +385,7 @@ UTC everywhere internally. Convert only at the boundary (`DOCTRINE.md` P5).
 
 ## 12. Best practices source
 
-**Hard rule: never write or modify code that uses a package or crate in §6 from memory. Retrieve version-pinned docs first** (the `find-docs` skill or the Context7 MCP; otherwise `npx ctx7@latest library "<name>" "<question>"`, then `npx ctx7@latest docs <libraryId> "<question>"`). For a crate, the pinned source in `~/.cargo/registry/src/index.crates.io-*/<crate>-<version>/` is the authority for the exact version; docs.rs serves the same version. For browser semantics and accessibility, use MDN and the W3C WCAG 2.2 pages. `architect` and `ux-guardian` cite the doc section in each verdict that depends on an API or guideline detail.
+**Hard rule: never write or modify code that uses a package or crate in §6 from memory. Retrieve version-pinned docs first** (the `find-docs` skill or the Context7 MCP; otherwise `npx ctx7@latest library "<name>" "<question>"`, then `npx ctx7@latest docs <libraryId> "<question>"`). For a crate, the pinned source in `~/.cargo/registry/src/index.crates.io-*/<crate>-<version>/` is the authority for the exact version; docs.rs serves the same version. For browser semantics and accessibility, use MDN and the W3C WCAG 2.2 pages. `consultant` cites the doc section in each verdict that depends on an API or guideline detail.
 
 1. **Resolve, don't guess.** If a library ID fails to resolve, use Context7's resolver and take the canonical ID it returns.
 2. **Pin the version in the query.** Axum 0.8 uses `/{id}` path syntax; reqwest 0.13 puts query and form support behind features; utoipa 6 and utoipa-axum 0.3 go together; Hey API's configuration changes between minor versions.

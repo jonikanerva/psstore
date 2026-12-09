@@ -1,8 +1,13 @@
 # Software and Service Quality Doctrine
 
-The lead is the agent accountable for the complete result. It can implement
-work or delegate it. Delegation does not transfer accountability. The owner
-sets product direction and the limits of the lead's authority.
+The lead is the agent that the owner's request started. It is accountable
+for the complete result. In delivery work, the lead orchestrates and
+contributors implement. P9 states the one kind of change that the lead MAY
+write. An agent that another agent started is a
+contributor. It does the work that its task names. A handoff that the owner
+pastes into a fresh session and that assigns a contributor role also makes a
+contributor. Delegation does not transfer accountability. The owner sets
+product direction and the limits of the lead's authority.
 
 Apply P1–P9 from technology selection through maintenance. Scale the evidence
 to uncertainty and the consequences of failure. Passing checks is necessary
@@ -55,89 +60,70 @@ an assumption until evidence supports it.
 
 ## P2. Choose technology for the full lifecycle
 
-Choose technology from requirements and constraints. Prefer supported platform
-capabilities and established ecosystem practices that meet the need. Justify
-custom mechanisms by a demonstrable benefit. Familiarity alone is not enough.
-
-Assess each dependency's necessity, provenance, maintenance, licence, security,
-transitive cost, and cost of replacement. Assess an in-house alternative on the
-same basis. Verify material external API claims in current official
-documentation for the version in use. Record significant alternatives and
-consequences in a short ADR. Ordinary library choices are delegated technical
-decisions within the agreed cost and service boundaries.
+Choose technology from requirements and constraints. Justify each added
+dependency and each custom mechanism by need, maintenance, licence,
+security, and cost of replacement. Verify material external API claims in
+current official documentation for the version in use. Record significant
+alternatives and consequences in a short ADR. Ordinary library choices are
+delegated technical decisions within the agreed cost and service boundaries.
 
 **Evidence:** A reason for each added dependency and proportionate decisions.
 
 ## P3. Prevent errors early
 
-Make invalid states and operations difficult to express. Enforce invariants
-with types, constructors, validation, storage constraints, or other suitable
-boundaries. Enable strict compiler and type checks where supported.
-
-Use established formatting and static analysis. Include relevant security,
-secret, and dependency checks in required verification. Record unavailable
-checks and how their risks are addressed. Keep overrides narrow and justified.
-Never suppress a finding or weaken a check merely to obtain a pass.
+Enforce invariants with the strongest mechanism that the stack offers:
+types, constructors, validation, or storage constraints. Include the
+relevant security, secret, and dependency checks in required verification.
+Record unavailable checks and how their risks are addressed. Keep overrides
+narrow and justified. Never suppress a finding or weaken a check merely to
+obtain a pass.
 
 When an error recurs, prefer a structural fix or a check that prevents its
 class. Add prose rules only when a stronger mechanism is not practical.
+A review finding that recurs gets the same treatment. When a reviewer reports
+the same class of finding a second time, the fix adds a lint rule, a test, or
+a structural change that prevents the class. A local fix of that one instance
+is not enough. When the check is large or outside the agreed scope, the lead
+reports it as a follow-up with a reason (P9). When no tool can check the
+class, add it to `STACK.md` §7 as an entry marked `review only`.
 
 **Evidence:** Enforced invariants, check results, and explicit gaps.
 
 ## P4. Evolve architecture with understanding
 
-Choose the simplest structure that meets current needs and quality criteria.
-When two solutions meet the need, choose the one that is cheaper to build
-and verify.
-Declare responsibilities, interfaces, and permitted dependency directions.
-Use ecosystem conventions. Enforce important boundaries mechanically where
-possible. A fixed layer count or framework-free domain is not universal.
+Choose the simplest structure that meets current needs. When two solutions
+meet the need, choose the one that is cheaper to build and verify. Enforce
+important boundaries mechanically where possible.
 
-Every abstraction must serve a current need. Share knowledge when this reduces
-overall complexity. Similar-looking code alone does not justify abstraction.
-
-Refactor an unsuitable structure before building further work on it. A small
-diff is not a reason to preserve a wrong model. Broader corrections need a
-concrete requirement, failure mode, or maintenance problem and verifiable
-steps. Stay within the agreed product scope. Do not add unrelated cleanup or
-speculative extension points. Dependency updates under P7 are not unrelated
-cleanup; they use their own PR. Temporary mechanisms need an owner, known
-limitations, and a removal condition.
+Add no handling, branch, abstraction, retry, or test whose only purpose is
+an accepted edge case (P9). Refactor an unsuitable structure before building
+further work on it; a broader correction needs a concrete requirement,
+failure mode, or maintenance problem, and verifiable steps. Stay within the
+agreed product scope. Do not add unrelated cleanup or speculative extension
+points. Dependency updates under P7 are not unrelated cleanup; they use
+their own PR. Temporary mechanisms need an owner, known limitations, and a
+removal condition.
 
 **Evidence:** Clear boundaries and a reason for material structural changes.
 
 ## P5. Make data, state, and effects explicit
 
-Define data meaning, state owners, lifecycles, and valid transitions. Separate
-source data from derived data and state how copies remain consistent. Validate
-external input before accepting it under an internal contract.
-
+Validate external input before accepting it under an internal contract.
 Normalisation must preserve distinctions, precision, and uncertainty that
-affect downstream decisions. Justify any deliberate change in meaning or
-precision from a requirement. Do not silently replace missing information
-with an asserted fact. A valid internal type does not prove that a conversion
-preserved the source meaning.
+affect downstream decisions. Do not silently replace missing information
+with an asserted fact.
 
-Prefer pure functions and immutable data where they clarify behaviour. Contain
-mutation and effects. Make time, randomness, and external interactions
-controllable for repeatable verification.
+Distinguish an instant, a local calendar value, and a duration. Preserve
+calendar and zone semantics when the requirement is calendar-based. Do not
+turn a date or recurring local schedule into a fixed instant. Apply the same
+care to units, precision, currency, and identity.
 
-Distinguish an instant, a local calendar value, and a duration. Represent
-instants consistently across boundaries. Preserve calendar and zone semantics
-when the requirement is calendar-based. Do not turn a date or recurring local
-schedule into a fixed instant. Apply the same care to units, precision,
-currency, and identity.
-
-Define relevant concurrency, cancellation, repeated-request, and partial-
-failure behaviour. Bound external work and retries. Preserve invariants and
-make failures observable. Do not silently discard errors.
-
-Declare failure containment at each relevant boundary. Independent items may
-continue after an invalid item only when the contract permits partial success;
-make the exclusion and reason observable without exposing sensitive data.
-An invalid envelope or a broken whole-operation contract stops the operation.
-An atomic operation must not publish partial success. Test one invalid item
-among valid items and the whole-operation failure where each can occur.
+Bound external work and retries. Make failures observable. Do not silently
+discard errors. Independent items may continue after an invalid item only
+when the contract permits partial success; make the exclusion and reason
+observable without exposing sensitive data. An atomic operation must not
+publish partial success. Test one invalid item among valid items and the
+whole-operation failure where each can occur.
 
 **Evidence:** State owners, contracts, conversions, and tested failure cases.
 
@@ -145,13 +131,19 @@ among valid items and the whole-operation failure where each can occur.
 
 Derive checks from acceptance criteria and risks. Automate verification where
 practical. During development, run the fast check and the tests of the
-changed parts (`STACK.md` §3). Before merge, run the full `$VERIFY_CMD`
-locally once on the version to be merged, integrated with the current base.
-P9 names who runs it. Do not repeat a valid full run. Missing or
-failed mandatory local checks block merge. Existing required CI checks must
-also pass and must not be bypassed. CI is optional: its absence does not block
-autonomous merge when local verification and other acceptance conditions pass.
-Do not require a CI pipeline or related repository-setting changes.
+changed parts (`STACK.md` §3). Before merge, run the full verification once
+on the version to be merged, integrated with the current base. A local full
+run uses `$VERIFY_CMD`. `STACK.md` MAY name a required CI run that does the
+work of `$VERIFY_CMD` as this full run. Then the CI run is
+the full run, and the full run is local only when the CI service is not
+available. Otherwise the full run is local. `STACK.md` MAY name changes that
+cannot affect the build or the tests, such as documentation-only changes;
+they need no full run. P9 names who runs or confirms the full run. Do not
+repeat a valid full run. Missing or failed mandatory checks block merge.
+Existing required CI checks must also pass and must not be bypassed. CI is
+optional: without a required CI run, local verification and the other
+acceptance conditions are enough for autonomous merge. Do not demand a new
+CI pipeline or related repository-setting changes.
 Required checks must pass before acceptance, subject only to a
 reviewed exception under the Exceptions section. A pending owner-only test
 that is necessary for safe release blocks merge. Seek an automatic equivalent
@@ -160,7 +152,9 @@ instead of making owner testing routine.
 Trace expected outcomes to original requirements, independent source evidence,
 or explicitly labelled provisional assumptions. A test of an assumption shows
 consistency with it, not that the assumption is valid. Add challenge cases for
-material assumptions and transformations beyond the supplied examples.
+material assumptions and transformations beyond the supplied examples. In a
+light-class part, add no challenge case whose only target is a failure
+outside the ordinary path (P9).
 Confirm that tests can detect meaningful failures. A regression test should
 fail without its fix. Preserve checks on promised
 behaviour through refactoring; test setup and organisation may change.
@@ -209,36 +203,42 @@ the product uses in any environment, for example databases, caches, message
 brokers, search engines, object storage, container base images, and build or
 deployment platforms, including managed services. Record each infrastructure
 component and its version in each environment in `STACK.md`. A pin records a
-verified state; it does not freeze that state. Run the dependency freshness
-check in `STACK.md` on the current `main` at the start of a delivery task
-when the last recorded run is older than 7 days, and in each dependency PR.
-Record each run and its date in the PR. Deliver due updates first in a
-dedicated `chore/deps-<topic>` PR. That PR follows the full acceptance and
-release path. Merge it before the task branch starts. A dependency update
-task is itself that deps PR; it does not start another one. Run the
-vulnerability check in `STACK.md` with each dependency freshness check and
-for each PR that changes an input of the check. Where the repository has a
-scheduled CI run of the vulnerability check, that run replaces the run at
-the start of a task. The vulnerability check covers every pinned
-surface: dependencies, toolchains, runtimes, container images, and
-infrastructure. It reads version-matched advisory databases that also list
-known malicious package versions. News feeds and other free text are not check
-input. Apply security fixes first. A known exploited vulnerability or a
-malicious package version in a pinned component makes its fix due before other
-work. Updates within declared version constraints are lead decisions. A new
-major version gets its own PR with compatibility evidence and the required
-migration. That PR blocks the task only when the task depends on it. Start it
-when the work is bounded. Otherwise report it as a follow-up with a reason and
-a reassessment condition. Keep each infrastructure component on the same major
-version in test and production. Upgrade production infrastructure through the
-release and recovery procedures in `STACK.md`, and prove the upgrade path and
-data restoration before the switch. Ask the owner when an infrastructure
-upgrade needs downtime, added cost, a provider change, or an irreversible data
-step. When an update fails verification and the fix is not bounded, keep the
-current pin, record the reason and a reassessment condition in the deps PR,
-and continue the task. Do not adopt prereleases without a reviewed exception.
-Respect the declared minimum release age except for security fixes. An
-unavailable freshness or vulnerability check is a recorded gap, not a pass.
+verified state; it does not freeze that state.
+
+- **Freshness check.** Run the dependency freshness check in `STACK.md` on
+  the current `main` at the start of a delivery task when the last recorded
+  run is older than 7 days, and in each dependency PR. Record each run and
+  its date in the PR.
+- **Deps PR.** Deliver due updates first in a dedicated `chore/deps-<topic>`
+  PR. That PR follows the full acceptance and release path and merges before
+  the task branch starts. A dependency update task is itself that deps PR;
+  it does not start another one.
+- **Vulnerability check.** Run the vulnerability check in `STACK.md` with
+  each freshness check and for each PR that changes an input of the check. A
+  scheduled CI run of the check replaces the run at the start of a task. The
+  check covers every pinned surface: dependencies, toolchains, runtimes,
+  container images, and infrastructure. It reads version-matched advisory
+  databases that also list known malicious package versions. News feeds and
+  other free text are not check input.
+- **Order.** Apply security fixes first. A known exploited vulnerability or
+  a malicious package version in a pinned component makes its fix due before
+  other work.
+- **Major versions.** Updates within declared version constraints are lead
+  decisions. A new major version gets its own PR with compatibility evidence
+  and the required migration. That PR blocks the task only when the task
+  depends on it. Start it when the work is bounded. Otherwise report it as a
+  follow-up with a reason and a reassessment condition.
+- **Infrastructure.** Keep each component on the same major version in test
+  and production. Upgrade production infrastructure through the release and
+  recovery procedures in `STACK.md`, and prove the upgrade path and data
+  restoration before the switch. Ask the owner when an upgrade needs
+  downtime, added cost, a provider change, or an irreversible data step.
+- **Failed update.** When an update fails verification and the fix is not
+  bounded, keep the current pin, record the reason and a reassessment
+  condition in the deps PR, and continue the task.
+- **Limits.** Do not adopt prereleases without a reviewed exception. Respect
+  the declared minimum release age except for security fixes. An unavailable
+  freshness or vulnerability check is a recorded gap, not a pass.
 
 Define release, monitoring, diagnosis, update, and recovery procedures in
 `STACK.md`. Verify relevant migration and compatibility paths. Keep `main`
@@ -259,9 +259,12 @@ vulnerability results, and applicable release and recovery results.
 
 Use short sentences, active voice, and consistent domain terms. Follow
 ASD-STE100 writing principles for English prose; technical vocabulary remains
-the domain's vocabulary. Comments explain non-obvious reasons, constraints,
-or behaviour that the code cannot communicate. Keep relevant explanations
-near the code.
+the domain's vocabulary. Comments explain a constraint or a non-obvious
+reason that the code cannot communicate. Keep relevant explanations near the
+code. A comment never justifies a deviation from a rule. A deviation needs
+the narrow inline reason that the rule or tool requires, and an exception
+under the Exceptions section (`STACK.md` §13 when it outlasts the PR). A
+comment alone does not waive a rule.
 
 Documents other than ADRs, and code comments, state the current state and,
 where it is not obvious, its reason. They do not state how the state came
@@ -296,10 +299,21 @@ proof that it is unnecessary.
 
 ## P9. Own the complete result
 
-The lead chooses its method and contributors by risk, uncertainty, and useful
-parallel work. It may implement directly. Give each contributor a clear scope,
-owned files, interfaces, and acceptance criteria. Keep concurrent edits
-isolated or explicitly coordinated.
+The lead chooses its contributors by risk, uncertainty, and useful parallel
+work. The lead orchestrates.
+The lead MAY write a change whose diff is low-impact.
+The diff sets the impact, not the intent of the change. The low-impact case
+below names such a change. The lead MAY also fix a non-blocking review
+finding when the diff of the fix is low-impact. The lead works on a feature
+branch and opens the PR for its own change. A contributor makes every
+material change and every fix of a blocking finding, creates its task
+branch, and opens its PR. When a lead diff grows past low impact, the lead
+stops and delegates the change, and the independent review covers the
+complete diff. The lead records criteria, coordinates contributors, keeps the PR
+title and body current, runs read-only checks and the full run that this
+section assigns to it, accepts, merges, and releases. Give each contributor
+a clear scope, owned files, interfaces, and acceptance criteria. Keep
+concurrent edits isolated or explicitly coordinated.
 
 Material changes to behaviour, architecture, security, data, agent authority,
 or acceptance gates MUST receive review by someone other than the implementer.
@@ -314,31 +328,58 @@ exist. A typo, clarifying documentation, or another low-impact change needs
 no separate reviewer unless the owner or local rules require it; the lead
 verifies it. A material light-class change gets one review round that relies
 on the recorded evidence. A change with a high-class part also gets the
-reviewer's own full run below. Required automated checks apply in each case.
+reviewer's check of the full run below: a confirmation of the required CI
+run, or the reviewer's own local run. Required automated checks apply in
+each case.
 
 A blocking finding is a defect in behaviour, privacy, or data, a broken
 owner rule, or a failed or missing required check. A false or stale
 statement in a document or comment, a missing test of a low-risk branch,
-and a hardening idea do not block. The lead has them fixed and checks the
-delta itself, without a new review round. In light-class work, the lead also
+and a hardening idea do not block. They get a fix, and the lead checks the
+delta itself, without a new review round. An accepted edge case below is
+the exception: nobody fixes it. In light-class work, the lead also
 has a blocking finding fixed and checks the fix itself; a second round is
 only for a defect in behaviour, privacy, or data. A fix of a blocking
 finding in a high-class part gets a new review of the changed part.
 Mutation tables, history tables, and a line-by-line reading are tools for
 the high class, not default demands.
 
-The full `$VERIFY_CMD` runs once for each version to be merged. Before
-review, the implementer runs the fast check and the tests of the changed
-parts, and waits for a green required CI result where the repository has
-CI. `STACK.md` §3 names each required test that CI does not run; the
-implementer runs it when the change touches its surface. For a change with
+An accepted edge case is a failure in a light-class part outside the
+ordinary path. The ordinary path is the conditions in `VISION.md`
+"Audience and environment", the acceptance criteria, and the recorded
+failure cases. The review records an accepted edge case as one non-blocking
+line: the condition and the result. Nobody fixes it, tests it, or records it
+elsewhere. It is not an exception. Privacy harm, data harm, a broken owner
+rule, and a failed or missing required check are never accepted edge cases,
+in any class. The lead does not relabel a blocking finding as an accepted
+edge case.
+
+The full verification runs once for each version to be merged that needs a
+full run under P6. The full-run rules below apply only to such a version.
+Before review, the implementer runs the fast check and the tests of the
+changed parts, and waits for a green required CI result where the repository
+has CI and the CI service is available. `STACK.md` §3 names each required test that CI does not run; the
+implementer runs it when the change touches its surface.
+
+Where `STACK.md` names a required CI run as the full run, that run is the
+full run for every change that needs one. It runs in a clean, isolated environment on the
+PR head integrated with the current base. For a change with a high-class
+part, the reviewer confirms that this run passed on the head and the
+integration base of the version under review, and records both revisions.
+The reviewer does not make a full run of its own. A missing or failed CI run
+is FAIL. When the head or the integration base changes, a new CI run on the
+new version replaces the earlier result.
+
+The rules below apply to a local full run: where `STACK.md` names no
+required CI run, and when the CI service is not available. For a change with
 a high-class part, the reviewer runs the full `$VERIFY_CMD` once, in an
 isolated clean checkout of the PR head integrated with the current base, on
 the version that it would otherwise pass. The reviewer records both input
 revisions and the tested integration commit or tree. A missing or failed
 run is FAIL; the implementer's report cannot replace it. For any other
-change, the lead, or the implementer on the lead's instruction, runs the
-full `$VERIFY_CMD` once on the integrated version before merge. When the
+change, the lead runs the full `$VERIFY_CMD` once on the integrated version
+before merge, in a clean, detached checkout. When the PR head lacks the
+current base, the implementer updates the branch first. When the
 head or the integration base changes after the full run, the party that ran
 it runs only the affected checks again under P6. When that party is a
 reviewer that is no longer available, the lead assigns the run to a new
@@ -382,6 +423,13 @@ Ask before acting on:
   policy, such as an established retention rule.
 - An unresolved material requirement conflict or risk outside delegated authority.
 
+An adopted routing block authorises the dispatch of delivery roles to the
+agent providers that it names and that the owner configured in the host.
+Such a dispatch sends only the project material that the role needs. It is
+not a new external provider or a new external data transfer. Any other
+transfer, another destination, and cost beyond the existing limits still
+need the owner's decision.
+
 Compatible, tested data migrations may proceed when recovery is demonstrated.
 Ordinary library changes and P7 dependency updates may proceed after P2 review.
 Do not change repository protections, weaken tool permissions, bypass hooks, or
@@ -391,9 +439,8 @@ push directly to `main`.
 
 When an implementer cannot satisfy a requirement, the lead chooses a response
 from the doctrine: fix the cause, change the approach, or propose equivalent
-evidence. Preserve the intended quality outcome. An implementer, including a
-lead who wrote the change, MUST NOT approve its own weakening of criteria or
-checks.
+evidence. Preserve the intended quality outcome. An implementer MUST NOT
+approve its own weakening of criteria or checks.
 
 Record a proposed exception in the existing PR: scope, reason,
 consequences, compensating controls or evidence, responsible lead, approving
