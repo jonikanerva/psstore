@@ -65,7 +65,7 @@ the files that mirror them.
 
 ## Quality Gates
 
-There is no remote CI for this repository. `DOCTRINE.md` P6 and P9 state who runs which
+There is no remote CI for this repository. `DOCTRINE.md` → Checks states who runs which
 check. While you work, run the fast check and the tests of the parts that you change:
 
 ```bash

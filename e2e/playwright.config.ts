@@ -39,7 +39,7 @@ export default defineConfig({
   testDir: './tests',
   outputDir: './test-results',
   forbidOnly: true,
-  // A failure is investigated, never retried away (DOCTRINE.md P6).
+  // A failure is investigated, never retried away (DOCTRINE.md → Checks).
   retries: 0,
   fullyParallel: true,
   reporter: 'list',

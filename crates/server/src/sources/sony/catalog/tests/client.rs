@@ -128,7 +128,7 @@ fn log_with(logs: &CapturedLogs, event: &str) -> Option<Value> {
 }
 
 /// A drifted grid fails, so it stays distinct from a legitimately empty grid
-/// (`DOCTRINE.md` P5: an invalid envelope stops the operation; issue #160).
+/// (`STACK.md` §2.2: an invalid envelope fails the whole request; issue #160).
 #[tokio::test]
 async fn a_drifted_grid_fails_with_a_warning() {
     for (body, feature) in [

@@ -195,7 +195,7 @@ impl SonyCatalogClient {
         let operation = self.contract.category_grid_operation.as_str();
         match extract_category_grid(&json) {
             // A corrupt or absent node fails, so drift never reads as a
-            // legitimately empty grid (`DOCTRINE.md` P5, issue #160).
+            // legitimately empty grid (`STACK.md` §2.2, issue #160).
             CategoryGridOutcome::Drift => {
                 tracing::warn!(
                     event = "sony.categoryGrid.drift",
