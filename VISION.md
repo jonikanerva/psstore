@@ -61,6 +61,6 @@ If any answer is "no", the change must not be added.
 
 ## Audience & Voice
 
-- **Audience:** Finnish PS5 owners who already know what PS Plus is and what a price means. The product teaches nothing.
+- **Audience:** One person, the owner, uses this product. The owner is a Finnish PS5 owner who already knows what PS Plus is and what a price means. The product teaches nothing.
 - **Tone:** terse and calm. The data speaks for itself.
 - **Language:** Site content and UI in English.
