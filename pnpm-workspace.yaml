@@ -13,20 +13,20 @@ allowBuilds:
   esbuild: true
   msgpackr-extract: false
 catalog:
-  '@types/node': '^26.6.11'
-  '@types/react': '^19.3.3'
+  '@types/node': '^26.6.12'
+  '@types/react': '^19.3.4'
   '@types/react-dom': '^19.3.0'
   '@vitejs/plugin-react-swc': '^4.3.3'
-  'prettier': '^3.10.1'
-  'tsx': '^4.23.15'
+  'prettier': '^3.10.3'
+  'tsx': '^4.23.16'
   'typescript': '7.0.2'
-  'vite': '^8.4.0'
+  'vite': '^8.4.4'
   'vitest': '^5.1.2'
   'zod': '4.6.7'
 # The client generator (@hey-api/openapi-ts 0.99.0) depends on
 # @hey-api/json-schema-ref-parser 1.4.4, which pins js-yaml 4.2.0. That
 # version has GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj, and
-# GHSA-2883-xcg3-v3hh; 4.3.2 fixes all three. Remove this override when the
-# generator depends on a fixed js-yaml.
+# GHSA-2883-xcg3-v3hh; 4.3.2 and later fix all three. Remove this override
+# when the generator depends on a fixed js-yaml.
 overrides:
-  '@hey-api/json-schema-ref-parser@1.4.4>js-yaml': '4.3.2'
+  '@hey-api/json-schema-ref-parser@1.4.4>js-yaml': '4.3.3'
