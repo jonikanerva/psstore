@@ -9,13 +9,13 @@
 idiomatic_version_file_enable_tools = ["rust"]
 
 [tools]
-node = "26.13.1"
-pnpm = "12.23.0"
+node = "26.15.0"
+pnpm = "12.30.1"
 gitleaks = "8.30.1"
 # Release binary; mise checks the SHA-256 of the aqua registry.
 cargo-deny = "0.20.2"
 # Release binary; mise checks the SHA-256 of the aqua registry.
-"aqua:nextest-rs/nextest/cargo-nextest" = "0.9.152"
+"aqua:nextest-rs/nextest/cargo-nextest" = "0.9.154"
 # Release binary; mise checks the GitHub asset digest and the GitHub artifact
 # attestation. The project publishes no checksum file.
 "github:Boshen/cargo-shear" = "1.14.1"
@@ -29,7 +29,7 @@ run = [
   "mise install",
   "pnpm install --frozen-lockfile",
   "cargo fetch --locked",
-  # The browser build matches the locked Playwright version (1.65.1) of the
+  # The browser build matches the locked Playwright version (1.66.0) of the
   # browser journeys and of the Sony contract bot.
   "pnpm --filter @psstore/e2e exec playwright install chromium",
 ]
