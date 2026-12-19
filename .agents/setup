@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb: mise and rustup, then `mise run setup` (STACK.md §3),
+# which installs the pinned tools, the locked dependencies, and Chromium.
+# Idempotent: a warm orb skips every download.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+export MISE_YES=1
+
+step() {
+  local name="$1"
+  shift
+  local start=$SECONDS
+  echo "==> $name"
+  "$@"
+  echo "    $name took $((SECONDS - start))s"
+}
+
+install_mise() {
+  [ -x "$HOME/.local/bin/mise" ] || curl -fsSL --compressed https://mise.run | sh
+}
+
+install_rustup() {
+  [ -x "$HOME/.cargo/bin/rustup" ] ||
+    curl -fsSL --compressed --proto '=https' --tlsv1.2 https://sh.rustup.rs |
+    sh -s -- -y --no-modify-path --default-toolchain none --profile minimal
+}
+
+# The mise shims come before /usr/local/bin, so `pnpm` and `node` resolve to
+# the pinned versions, not to the ones in the orb image.
+persist_path() {
+  local marker="# psstore toolchain"
+  local line="export PATH=\"\$HOME/.local/share/mise/shims:\$HOME/.local/bin:\$HOME/.cargo/bin:\$PATH\""
+  local file
+  for file in "$HOME/.profile" "$HOME/.bashrc"; do
+    grep -Fqx "$marker" "$file" 2>/dev/null || printf '\n%s\n%s\n' "$marker" "$line" >>"$file"
+  done
+}
+
+step "mise" install_mise
+step "rustup" install_rustup
+step "PATH" persist_path
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+
+# rustup reads the channel and components from rust-toolchain.toml.
+step "Rust toolchain" rustup toolchain install
+step "mise trust" mise trust --quiet "$repo_root/mise.toml"
+step "mise run setup" mise run setup

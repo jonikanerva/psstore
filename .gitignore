@@ -34,3 +34,6 @@
 
 # rust
 /target
+
+# amp
+.amp/portals/
