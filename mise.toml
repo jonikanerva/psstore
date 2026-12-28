@@ -78,7 +78,9 @@ run = 'gitleaks git --no-banner --redact --config .gitleaks.toml --log-opts="--f
 description = "pnpm audit, cargo-deny (advisories, bans, licences, sources), and cargo-shear"
 run = [
   "pnpm audit --audit-level low",
-  "cargo deny --locked check",
+  # `deny.toml` has no setting for a withdrawn advisory. Without the flag, an
+  # unused `ignore` entry for one is only a warning.
+  "cargo deny --locked check -D advisory-withdrawn",
   "cargo shear --locked --deny-warnings",
 ]
 
