@@ -23,7 +23,7 @@ disallowed-types = [
 ]
 disallowed-methods = [
     { path = "jiff::Timestamp::now", reason = "the domain takes the current time as a parameter" },
-    { path = "jiff::Zoned::now", reason = "the domain takes the current time as a parameter" },
+    { path = "jiff::ZonedDateTime::now", reason = "the domain takes the current time as a parameter" },
     { path = "jiff::tz::TimeZone::system", reason = "the domain does not read the host time zone" },
     { path = "jiff::tz::TimeZone::try_system", reason = "the domain does not read the host time zone" },
     { path = "std::env::var", reason = "the server reads the settings and passes them in" },
