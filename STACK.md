@@ -311,7 +311,7 @@ Default answer to "should we add a library?" is **no**. Pin exact resolved versi
 | Tool          | Version   | Why it earns its place                                                                         | Approver           | Date       |
 | ------------- | --------- | ---------------------------------------------------------------------------------------------- | ------------------ | ---------- |
 | Gitleaks      | `8.30.1`  | Secret scan (§14). One local binary, no network calls. MIT.                                    | Owner (issue #146) | 2026-10-04 |
-| cargo-deny    | `0.20.2`  | Advisories, bans, licences, and sources of the crate graph. Aqua release binary with checksum. | Lead #157          | 2026-10-13 |
+| cargo-deny    | `0.22.3`  | Advisories, bans, licences, and sources of the crate graph. Aqua release binary with checksum. | Lead #157          | 2026-10-13 |
 | cargo-nextest | `0.9.154` | The Rust test runner. Aqua release binary with checksum.                                       | Lead #157          | 2026-10-13 |
 | cargo-shear   | `1.14.1`  | Unused crate dependencies. GitHub release binary with digest and attestation check.            | Lead #157          | 2026-10-13 |
 
@@ -450,7 +450,7 @@ release.
 | Boundaries        | Cargo declarations, the domain `clippy.toml`, Oxlint `no-restricted-globals` and `no-restricted-imports` | No forbidden edge; review the §0 gaps                                                                                                                 |
 | Contracts         | `contract:check`, the conformance test, the API client tests                                             | No drift; no invalid data accepted                                                                                                                    |
 | Secrets           | Gitleaks with `--redact` and `--config .gitleaks.toml` on the history that `HEAD` reaches                | No finding                                                                                                                                            |
-| Rust dependencies | `cargo deny --locked check` (advisories, bans, licences, sources)                                        | No finding; `deny.toml` allows permissive licences and crates.io only, treats yanked and unmaintained crates as findings, and denies an unused ignore |
+| Rust dependencies | `cargo deny --locked check -D advisory-withdrawn` (advisories, bans, licences, sources)                  | No finding; `deny.toml` allows permissive licences and crates.io only, treats yanked and unmaintained crates as findings, and denies an unused ignore |
 | JS dependencies   | `pnpm audit --audit-level low`                                                                           | No advisory of any severity                                                                                                                           |
 | Behaviour         | nextest, doctests, Vitest, Playwright with axe                                                           | All required cases pass; expected outcomes have independent support                                                                                   |
 

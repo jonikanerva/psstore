@@ -13,7 +13,7 @@ node = "26.15.1"
 pnpm = "12.31.0"
 gitleaks = "8.30.1"
 # Release binary; mise checks the SHA-256 of the aqua registry.
-cargo-deny = "0.20.2"
+cargo-deny = "0.22.3"
 # Release binary; mise checks the SHA-256 of the aqua registry.
 "aqua:nextest-rs/nextest/cargo-nextest" = "0.9.154"
 # Release binary; mise checks the GitHub asset digest and the GitHub artifact
@@ -78,7 +78,9 @@ run = 'gitleaks git --no-banner --redact --config .gitleaks.toml --log-opts="--f
 description = "pnpm audit, cargo-deny (advisories, bans, licences, sources), and cargo-shear"
 run = [
   "pnpm audit --audit-level low",
-  "cargo deny --locked check",
+  # `deny.toml` has no setting for a withdrawn advisory. Without the flag, an
+  # unused `ignore` entry for one is only a warning.
+  "cargo deny --locked check -D advisory-withdrawn",
   "cargo shear --locked --deny-warnings",
 ]
 

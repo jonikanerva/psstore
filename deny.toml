@@ -1,5 +1,6 @@
-# cargo-deny policy. `mise run scan:deps` runs `cargo deny --locked check`,
-# which runs the four checks: advisories, bans, licences, and sources.
+# cargo-deny policy. `mise run scan:deps` runs
+# `cargo deny --locked check -D advisory-withdrawn`, which runs the four
+# checks: advisories, bans, licences, and sources.
 
 [graph]
 all-features = false
