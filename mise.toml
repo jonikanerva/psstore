@@ -9,8 +9,8 @@
 idiomatic_version_file_enable_tools = ["rust"]
 
 [tools]
-node = "26.15.0"
-pnpm = "12.30.1"
+node = "26.15.1"
+pnpm = "12.31.0"
 gitleaks = "8.30.1"
 # Release binary; mise checks the SHA-256 of the aqua registry.
 cargo-deny = "0.20.2"
@@ -29,7 +29,7 @@ run = [
   "mise install",
   "pnpm install --frozen-lockfile",
   "cargo fetch --locked",
-  # The browser build matches the locked Playwright version (1.66.0) of the
+  # The browser build matches the locked Playwright version (1.66.1) of the
   # browser journeys and of the Sony contract bot.
   "pnpm --filter @psstore/e2e exec playwright install chromium",
 ]
