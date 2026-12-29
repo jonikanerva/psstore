@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@psstore/api-client": "workspace:*",
-    "@tanstack/query-sync-storage-persister": "^5.108.11",
-    "@tanstack/react-query": "^5.108.11",
-    "@tanstack/react-query-persist-client": "^5.108.11",
+    "@tanstack/query-sync-storage-persister": "^5.109.0",
+    "@tanstack/react-query": "^5.109.0",
+    "@tanstack/react-query-persist-client": "^5.109.0",
     "@tanstack/react-router": "^1.172.1",
     "dompurify": "^3.5.2",
     "luxon": "^3.7.2",
